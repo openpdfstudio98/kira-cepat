@@ -21,10 +21,10 @@ if(publisherId&&!/^pub-[0-9]{16}$/.test(publisherId))throw Error('ADSENSE_PUBLIS
 const slugs=['kalkulator-pinjaman','kalkulator-zakat-pendapatan','converter-unit-mata-wang','penukar-mata-wang','kalkulator-gaji-bersih','kalkulator-overtime','kalkulator-kwsp-epf','kalkulator-socso-eis','kalkulator-cukai-pendapatan','kalkulator-simpanan'];
 const assets=['index.html','favicon.png','share-preview-v1.jpg','premium-v3.css','premium-v3-1.css','premium-v3-1.js','ultimate-v2.js','seo-v4.css','calc-core-v45.js','legacy-v45.js','converter-v45.js','language.js','saved-calculations.js'];
 for(const name of assets)if(!existsSync(join(root,name)))throw Error('Missing asset: '+name);
-for(const slug of [...slugs,'privasi'])if(!existsSync(join(root,slug,'index.html')))throw Error('Missing page: '+slug);
+for(const slug of [...slugs,'privasi','tentang','hubungi'])if(!existsSync(join(root,slug,'index.html')))throw Error('Missing page: '+slug);
 rmSync(dist,{recursive:true,force:true});mkdirSync(dist,{recursive:true});
 for(const name of assets)cpSync(join(root,name),join(dist,name));
-for(const slug of [...slugs,'privasi'])cpSync(join(root,slug),join(dist,slug),{recursive:true});
+for(const slug of [...slugs,'privasi','tentang','hubungi'])cpSync(join(root,slug),join(dist,slug),{recursive:true});
 function pages(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=join(dir,e.name);return e.isDirectory()?pages(p):e.name.endsWith('.html')?[p]:[];});}
 for(const file of pages(dist)){
  const path=relative(dist,file).replaceAll('\\','/');
