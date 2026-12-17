@@ -69,3 +69,16 @@ html[lang="en"] .result::before{content:"CALCULATION RESULT"}
 .saved-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(min-width:760px){.loan-comparing .loan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){.v31-actions .save-calculation{flex:initial;width:100%}.currency-pair{gap:8px}}
+
+/* Site footer: grouped link columns */
+.site-footer{border-top:1px solid var(--kc-line);margin-top:45px;padding:36px 0 20px;font-size:14px;color:var(--kc-muted);text-align:left}
+.site-footer .sf-brand{display:flex;flex-direction:column;gap:6px;margin-bottom:28px;text-align:center}
+.site-footer .sf-brand strong{font-size:18px;color:var(--kc-ink)}
+.site-footer .sf-brand strong span{color:var(--kc-accent)}
+.site-footer .sf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+@media (min-width:768px){.site-footer .sf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.site-footer .sf-brand{text-align:left}}
+.site-footer .sf-head{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kc-ink);margin:0 0 12px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.site-footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--kc-muted);text-decoration:none}
+.site-footer a:hover{color:#c8b6ff;text-decoration:underline;text-underline-offset:4px}
+.site-footer .sf-bottom{margin-top:28px;padding-top:16px;border-top:1px solid var(--kc-line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:12px}
