@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Pinjaman Kereta Malaysia – Ansuran Bulanan | Kira Cepat</title>
+<meta name="description" content="Kira ansuran bulanan pinjaman kereta (sewa beli) dengan kadar rata atau baki berkurangan. Masukkan harga kereta, deposit, kadar dan tempoh.">
+<meta name="keywords" content="kalkulator pinjaman kereta, kira ansuran kereta, sewa beli, kadar rata, baki berkurangan">
+<meta name="google-site-verification" content="pieDBnFFz28b63XIJsjt40zBqPQe-7-5JrKocVMDOaI" />
+<meta property="og:title" content="Kalkulator Pinjaman Kereta Malaysia – Ansuran Bulanan | Kira Cepat">
+<meta property="og:description" content="Kira ansuran bulanan pinjaman kereta (sewa beli) dengan kadar rata atau baki berkurangan. Masukkan harga kereta, deposit, kadar dan tempoh.">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
+
+<meta name="theme-color" content="#08090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { font-family:'Inter',system-ui,sans-serif; background: radial-gradient(1200px 600px at 20% -10%, #1e3a8a 0%, transparent 60%), radial-gradient(900px 500px at 90% 10%, #7c3aed 0%, transparent 55%), #0b1020; color:#e5e7eb; margin:0; min-height:100vh; padding:40px 20px; }
+  .wrap { max-width:560px; margin:auto; }
+  h1 { text-align:center; font-size:26px; font-weight:800; margin:0 0 6px; background:linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { text-align:center; color:#9ca3af; margin-bottom:20px; font-size:14px; }
+  .tabs { display:flex; gap:6px; background:rgba(255,255,255,.05); padding:6px; border-radius:14px; margin-bottom:20px; backdrop-filter:blur(8px); flex-wrap:wrap; }
+  .tab { flex:1; min-width:80px; background:transparent; color:#9ca3af; border:none; padding:9px 6px; border-radius:10px; cursor:pointer; font-weight:600; font-size:13px; transition:.2s; }
+  .tab.active { background:linear-gradient(135deg,#3b82f6,#8b5cf6); color:#fff; box-shadow:0 4px 14px rgba(59,130,246,.4); }
+  .card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); padding:24px; border-radius:18px; backdrop-filter:blur(12px); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+  label { display:block; margin-top:12px; color:#cbd5e1; font-size:13px; font-weight:600; }
+  input, select { width:100%; padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:rgba(0,0,0,.3); color:#fff; margin-top:6px; font-size:15px; }
+  input:focus, select:focus { outline:none; border-color:#60a5fa; box-shadow:0 0 0 3px rgba(96,165,250,.2); }
+  button.calc { margin-top:18px; width:100%; background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; border:none; padding:13px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:700; box-shadow:0 8px 20px rgba(34,197,94,.35); }
+  .result { margin-top:18px; padding:16px; border-radius:12px; background:rgba(250,204,21,.08); border:1px solid rgba(250,204,21,.25); font-size:15px; line-height:1.7; }
+  .result b { color:#facc15; font-size:20px; }
+  .hidden { display:none; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  footer { text-align:center; margin-top:30px; color:#64748b; font-size:12px; }
+
+  .wrap { max-width:760px; }
+  .tabs { gap:7px; }
+  .tab { min-width:90px; flex:1 1 100px; min-height:42px; }
+  .card h2 {font-size:18px; margin:0 0 10px; color:#f8fafc;}
+  .v2-note {font-size:12px; line-height:1.65; color:#aebbd0; margin:16px 0 0;}
+  .v2-note a {color:#93c5fd;}
+  .error {color:#fca5a5;}
+  .result strong {color:#fde68a;}
+  @media(max-width:480px){body{padding:22px 12px}.card{padding:18px}.tabs{gap:5px}.tab{min-width:81px;font-size:12px;padding:10px 5px}}
+
+  .v2-copy{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.45);color:#bfdbfe;padding:10px 14px;border-radius:10px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px}
+  .v2-copy:hover,.v2-copy:focus-visible{background:rgba(96,165,250,.25);outline:2px solid #60a5fa;outline-offset:2px}
+  .tab:focus-visible,.calc:focus-visible{outline:2px solid #f8fafc;outline-offset:2px}
+</style>
+<link rel="stylesheet" href="../premium-v3.css">
+<link rel="stylesheet" href="../premium-v3-1.css">
+<link rel="canonical" href="https://kira-cepat.vercel.app/kalkulator-pinjaman-kereta/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kira-cepat.vercel.app/kalkulator-pinjaman-kereta/">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="../seo-v4.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kira Cepat","item":"https://kira-cepat.vercel.app/"},{"@type":"ListItem","position":2,"name":"Kalkulator Pinjaman","item":"https://kira-cepat.vercel.app/kalkulator-pinjaman/"},{"@type":"ListItem","position":3,"name":"Kalkulator Pinjaman Kereta","item":"https://kira-cepat.vercel.app/kalkulator-pinjaman-kereta/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5858650167026791" crossorigin="anonymous"></script>
+</head>
+<body data-default-calculator="loan">
+<div class="wrap">
+<header class="topbar">
+  <a href="../" class="brand" aria-label="Kira Cepat — halaman utama"><span class="brand-mark" aria-hidden="true"><img src="../favicon.png?v=2" alt="" width="38" height="38"></span>KIRA CEPAT</a>
+  <div class="topbar-right"><div class="language-switch" role="group" aria-label="Bahasa paparan" data-language-switch hidden><button type="button" lang="ms" data-lang="ms" aria-pressed="true">BM</button><button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button></div></div>
+</header>
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <div class="eyebrow">MUDAH • PANTAS • JELAS</div>
+    <h1 id="hero-title">Kalkulator Pinjaman<br><span>Kereta</span></h1>
+    <p class="sub">Kira ansuran bulanan kereta anda. Masukkan harga kereta, deposit, kadar tahunan dan tempoh, kemudian pilih kadar rata atau baki berkurangan seperti dalam tawaran bank.</p>
+  </div>
+</section>
+<div class="feature-strip" aria-label="Kelebihan"><span><b>✦</b> Akses percuma</span><span><b>✦</b> Paparan mesra telefon</span><span><b>✦</b> Kiraan pantas</span><span><b>✦</b> Fokus Malaysia</span></div>
+<section class="tools-picker" aria-labelledby="tools-heading"><h2 id="tools-heading">Semua alat</h2><nav class="seo-grid" aria-label="Senarai kalkulator"><a href="../kalkulator-pinjaman/#kiraan" data-tool="loan" aria-current="page">Kalkulator Pinjaman</a><a href="../kalkulator-zakat-pendapatan/#kiraan" data-tool="zakat">Kalkulator Zakat Pendapatan</a><a href="../converter-unit-mata-wang/#kiraan" data-tool="conv">Penukar Unit</a><a href="../penukar-mata-wang/#kiraan" data-tool="currency">Penukar Mata Wang</a><a href="../kalkulator-gaji-bersih/#kiraan" data-tool="salary">Kalkulator Gaji Bersih</a><a href="../kalkulator-overtime/#kiraan" data-tool="ot">Kalkulator Overtime</a><a href="../kalkulator-kwsp-epf/#kiraan" data-tool="epf">Kalkulator KWSP / EPF</a><a href="../kalkulator-socso-eis/#kiraan" data-tool="socso">Kalkulator SOCSO &amp; EIS</a><a href="../kalkulator-cukai-pendapatan/#kiraan" data-tool="tax">Kalkulator Cukai Pendapatan</a><a href="../kalkulator-simpanan/#kiraan" data-tool="savings">Kalkulator Simpanan</a></nav></section>
+<nav class="seo-breadcrumbs" aria-label="Breadcrumb"><a href="../">Utama</a> / <a href="../kalkulator-pinjaman/">Kalkulator Pinjaman</a> / Kalkulator Pinjaman Kereta</nav>
+<main id="kiraan" class="workspace" tabindex="-1">
+<div class="workspace-content">
+
+<div id="loan" class="card">
+  <h2>Kalkulator Pinjaman Kereta</h2>
+  <p class="v2-note">Baki berkurangan menggunakan kadar tahunan ÷ 12. Kadar rata mengenakan faedah atas jumlah pinjaman asal. Guna kadar dan kaedah dalam tawaran bank. Anggaran ini menganggap kadar kekal serta tidak termasuk yuran atau insurans.</p>
+  <div id="loan_pro_fields"></div>
+  <button class="calc" onclick="calcLoan()">Kira Sekarang</button>
+  <div class="result" id="l_res">Isi nilai dan tekan Kira.</div>
+</div>
+
+<div id="zakat" class="card hidden">
+  <h2>Kalkulator Zakat Pendapatan</h2>
+  <label>Pendapatan Bulanan (RM)</label>
+  <input id="z_inc" type="number" value="5000">
+  <label>Nisab Tahunan (RM)</label>
+  <input id="z_nisab" type="number" value="30686">
+  <button class="calc" onclick="calcZakat()">Kira Zakat</button>
+  <div class="result" id="z_res">Isi nilai dan tekan Kira.</div>
+</div>
+
+<div id="conv" class="card hidden">
+  <h2>Penukar Unit</h2>
+  <label>Jenis</label>
+  <select id="c_type">
+    <option value="len">Panjang</option>
+    <option value="wgt">Berat</option>
+    <option value="tmp">Suhu</option>
+    </select>
+  <div class="row">
+    <div>
+      <label>Dari</label>
+      <select id="c_from"></select>
+    </div>
+    <div>
+      <label>Ke</label>
+      <select id="c_to"></select>
+    </div>
+  </div>
+  <label>Nilai</label>
+  <input id="c_val" type="number" value="1">
+  <button class="calc" id="btn_unit">Tukar</button>
+  <div class="result" id="c_res">Isi nilai dan tekan Tukar.</div>
+</div>
+
+</div>
+</main>
+<section class="seo-article" aria-labelledby="guide-heading"><h2 id="guide-heading">Panduan Kalkulator Pinjaman Kereta</h2><p>Nilai awal ialah contoh sahaja: kereta RM80,000, deposit RM8,000, kadar rata 3% setahun dan tempoh 9 tahun. Gantikan dengan harga, deposit, kadar dan tempoh dalam tawaran bank anda.</p><p>Dengan nilai contoh ini, jumlah pinjaman ialah RM72,000. Faedah kadar rata ialah RM72,000 × 3% × 9 tahun = RM19,440, jadi jumlah bayaran balik RM91,440 dan ansuran kira-kira RM846.67 sebulan.</p><p>Tandakan Bandingkan dua tawaran untuk melihat kadar rata dan baki berkurangan bersebelahan. Bandingkan jumlah bayaran sepanjang tempoh, bukan ansuran bulanan sahaja.</p><p class="seo-disclaimer">Nota: Hasil yang dipaparkan adalah simulasi atau anggaran. Ia tidak termasuk insurans, yuran atau caj lain, dan bukan tawaran bank.</p><h3>Kadar rata atau baki berkurangan?</h3><p>Kadar rata mengira faedah atas jumlah asal pinjaman. Kaedah baki berkurangan mengira caj atas baki tertunggak. Di Malaysia, peralihan sewa beli kepada baki berkurangan dan kadar efektif bermula pada 1 Jun 2026, dengan tempoh peralihan hingga 31 Mac 2027. Semak kaedah dalam surat tawaran sebelum menggunakan simulasi ini.</p><p>Kadar rata dan kadar efektif baki berkurangan tidak boleh dibandingkan terus. Kadar rata 3% biasanya menghasilkan jumlah faedah yang lebih tinggi daripada kadar efektif 3%.</p><p>Rujukan: <a href="https://www.bnm.gov.my/en/monetary-stability">Bank Negara Malaysia</a> dan <a href="https://www.abm.org.my/press-releases/banks-in-malaysia-introduce-changes-to-hire-purchase-financing-with-early-settlement-discounts/">Persatuan Bank-Bank Dalam Malaysia</a>.</p><h3>Soalan lazim</h3><details><summary>Berapa deposit kereta yang perlu saya masukkan?</summary><p>Masukkan deposit yang dinyatakan oleh penjual atau bank. Kalkulator menolak deposit daripada harga kereta untuk mendapat jumlah pinjaman.</p></details><details><summary>Adakah ansuran ini termasuk insurans dan cukai jalan?</summary><p>Tidak. Insurans, cukai jalan, yuran pendaftaran dan caj lain perlu ditambah sendiri.</p></details><details><summary>Adakah keputusan ini tawaran bank?</summary><p>Tidak. Ini simulasi umum, bukan kelulusan atau sebut harga bank.</p></details><p>Untuk pinjaman lain seperti pinjaman peribadi atau rumah, guna <a href="../kalkulator-pinjaman/">Kalkulator Pinjaman</a>.</p></section>
+<footer>Kira Cepat · Alat pengiraan percuma. Angka kewangan tertentu ialah anggaran dan bukan nasihat profesional.<nav class="footer-links" aria-label="Maklumat laman"><a href="../tentang/">Tentang</a><a href="../hubungi/">Hubungi</a><a href="../privasi/">Dasar Privasi</a><a href="https://github.com/openpdfstudio98/kira-cepat/issues">Laporkan masalah</a></nav><nav class="footer-links" aria-label="Alat percuma lain">Alat percuma lain: <a href="https://www.openpdfstudio.com/ms/gabung-pdf">OpenPDF Studio (alat PDF)</a><a href="https://resume.openpdfstudio.com/ms">Civora Resume (pembina CV &amp; semakan ATS)</a><a href="https://image.openpdfstudio.com/">Image Tools Studio</a></nav></footer>
+</div>
+
+<script>document.addEventListener("DOMContentLoaded",function(){var v={l_amt:"80000",l_deposit:"8000",l_method:"flat",l_rate:"3",l_years:"9",lb_amt:"80000",lb_deposit:"8000",lb_method:"reducing",lb_rate:"3",lb_years:"9"};for(var k in v){var e=document.getElementById(k);if(e)e.value=v[k];}});</script>
+<script src="../calc-core-v45.js" defer></script>
+<script src="../legacy-v45.js" defer></script>
+<script src="../converter-v45.js" defer></script>
+<script src="../ultimate-v2.js" defer></script>
+<script src="../premium-v3-1.js" defer></script>
+<script src="../saved-calculations.js" defer></script>
+<script src="../language.js" defer></script>
+</body>
+</html>

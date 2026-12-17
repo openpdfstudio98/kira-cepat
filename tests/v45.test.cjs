@@ -128,3 +128,9 @@ test('Pinjaman Pro mengira deposit, kadar rata dan baki berkurangan',()=>{
  assert.throws(()=>M.loanOffer(10000,0,3,5,'unknown'),/Kaedah/);
  assert.throws(()=>M.loanOffer(10000,0,0,Number.MIN_VALUE,'flat'),/tidak dapat dikira/);
 });
+test('car loan page example: RM80,000 car, RM8,000 deposit, 3% for 9 years',()=>{
+ const flat=M.loanOffer(80000,8000,3,9,'flat');
+ close(flat.principal,72000);close(flat.interest,19440);close(flat.total,91440);close(flat.monthly,846.6666666667,1e-6);
+ const reducing=M.loanOffer(80000,8000,3,9,'reducing');
+ assert.ok(reducing.interest<flat.interest);
+});

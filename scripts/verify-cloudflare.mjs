@@ -2,7 +2,7 @@ import{readFileSync,readdirSync,statSync,existsSync}from'node:fs';
 import{join}from'node:path';
 const dir=new URL('../dist/',import.meta.url).pathname;
 const base=new URL(process.env.SITE_URL).origin+'/';
-const paths=['', 'kalkulator-pinjaman/','kalkulator-zakat-pendapatan/','converter-unit-mata-wang/','penukar-mata-wang/','kalkulator-gaji-bersih/','kalkulator-overtime/','kalkulator-kwsp-epf/','kalkulator-socso-eis/','kalkulator-cukai-pendapatan/','kalkulator-simpanan/'];
+const paths=['', 'kalkulator-pinjaman/','kalkulator-zakat-pendapatan/','converter-unit-mata-wang/','penukar-mata-wang/','kalkulator-gaji-bersih/','kalkulator-overtime/','kalkulator-kwsp-epf/','kalkulator-socso-eis/','kalkulator-cukai-pendapatan/','kalkulator-simpanan/','kalkulator-pinjaman-kereta/'];
 const verification='W0jRa2Sy0OZ_iIiEbsTv875YhH2PZyrsbzebYxs9F0s';
 const homepage=readFileSync(join(dir,'index.html'),'utf8');
 const branch=process.env.WORKERS_CI_BRANCH||process.env.CF_PAGES_BRANCH||'';
@@ -57,4 +57,4 @@ for(const html of [privacy,...paths.map(path=>readFileSync(join(dir,path,'index.
  if(adCount!==Number(expectedAds))throw Error('Unexpected AdSense ad script count');
  if(expectedAds&&!html.includes('client=ca-'+process.env.ADSENSE_PUBLISHER_ID.trim()))throw Error('Incorrect AdSense publisher');
 }
-console.log('PASS: 11 accessible static HTML files, canonicals, Open Graph URLs, assets, sitemap and robots configuration.');
+console.log('PASS: 12 accessible static HTML files, canonicals, Open Graph URLs, assets, sitemap and robots configuration.');
