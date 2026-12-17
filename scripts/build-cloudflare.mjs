@@ -7,6 +7,8 @@ import {fileURLToPath} from 'node:url';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const dist=join(root,'dist');
 const old='https://openpdfstudio98.github.io/kira-cepat/';
+// Older source pages still name the first Vercel address; point them at SITE_URL too.
+const oldVercel='https://kira-cepat.vercel.app/';
 const raw=(process.env.SITE_URL||'').trim();
 if(!raw)throw Error('Set SITE_URL=https://your-confirmed-production-origin before deployment.');
 let url;try{url=new URL(raw)}catch{throw Error('SITE_URL must be a valid HTTPS URL.');}
@@ -29,7 +31,7 @@ function pages(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{con
 for(const file of pages(dist)){
  const path=relative(dist,file).replaceAll('\\','/');
  const canonical=base+(path==='index.html'?'':path.replace(/index\.html$/,''));
- let html=readFileSync(file,'utf8').replaceAll(old,base);
+ let html=readFileSync(file,'utf8').replaceAll(old,base).replaceAll(oldVercel,base);
  // Source pages also serve static hosting; control ad loading in generated builds.
  html=html.replace(/\s*<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-\d{16}"\s+crossorigin="anonymous"><\/script>/g,'');
  if(publisherId&&(path==='index.html'||slugs.some(slug=>path===slug+'/index.html'))){
