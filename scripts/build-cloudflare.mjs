@@ -54,6 +54,8 @@ for(const file of pages(dist)){
  if(path==='index.html'&&!preview){
   html=html.replace('</head>','<meta name="google-site-verification" content="W0jRa2Sy0OZ_iIiEbsTv875YhH2PZyrsbzebYxs9F0s" />\n</head>');
  }
+ // Vercel Web Analytics: counts visitors when the site is served by Vercel.
+ html=html.replace('</head>','<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>\n</head>');
  if(analyticsToken){
   const beacon=JSON.stringify({token:analyticsToken,spa:false});
   html=html.replace('</body>',`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${beacon}'></script>\n</body>`);
