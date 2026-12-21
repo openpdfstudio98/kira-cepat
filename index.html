@@ -129,7 +129,7 @@ button.don,a.don{background:var(--bunga);color:#fff}
 <section id="help" class="layer dlg" hidden><div class="box"><h2>Cara main</h2><div class="keys">
   <div>Jalan / pandu<b>W A S D</b></div><div>Pandang<b>Tetikus</b></div><div>Lari<b>Shift</b></div><div>Lompat / drift<b>Space</b></div><div>Naik / turun kenderaan<b>E</b></div><div>Nitro<b>Shift</b></div><div>Tolak orang<b>F</b></div><div>Helikopter naik / turun<b>Space / Shift</b></div><div>Replay<b>V</b></div><div>Mod foto<b>P</b></div><div>Hon<b>H</b></div><div>Tukar radio<b>R</b></div><div>Peta dan jeda<b>M atau Esc</b></div><div>Batal misi<b>X</b></div></div>
   <p style="margin-top:14px">Tiang cahaya merah jambu ialah misi cerita. Tiang kuning ialah kerja hantar barang. Tiang biru ialah bengkel: baiki kereta, naik taraf, dan hilangkan polis. Tiang ungu ialah rumah dan garaj. Di peta, H ialah helikopter dan B ialah bot. Di telefon, guna kayu bedik di kiri dan butang di kanan.</p>
-  <p style="font-weight:500;font-size:14px">Suara English: model Piper dilatih dengan LibriTTS-R (CC BY 4.0).</p>
+  <p style="font-weight:500;font-size:14px">Suara English: model Piper dilatih dengan LibriTTS-R (CC BY 4.0). Suara Melayu: eSpeak NG.</p>
   <div class="row"><button class="main" data-close>Faham</button></div></div></section>
 <section id="shop" class="layer dlg" hidden><div class="box"><h2>Bengkel Abang Din</h2><div class="shop" id="items"></div><div class="row"><button class="main" data-close>Keluar</button></div></div></section>
 <section id="rumah" class="layer dlg" hidden><div class="box"><h2>Rumah kau</h2><div class="shop" id="garaj"></div><div class="row"><button class="main" data-close>Keluar</button></div></div></section>
@@ -146,7 +146,7 @@ button.don,a.don{background:var(--bunga);color:#fff}
   <p>Kota Kilat percuma untuk semua, tiada iklan dan tiada bahagian berkunci. Kalau kau seronok main, sumbangan ikhlas membantu kami tambah misi dan kenderaan baru.</p>
   <div id="donbody"></div><div class="row"><button data-close>Kembali</button></div></div></section>
 
-<script src="suara.js"></script>
+<script src="suara.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 {
@@ -317,7 +317,7 @@ const EN={
 "Bunyi: hidup":"Sound: on","Bunyi: tutup":"Sound: off","Suara: hidup":"Voices: on","Suara: tutup":"Voices: off","Suara: English sahaja":"Voices: English only","Grafik: tinggi":"Graphics: high","Grafik: ringan":"Graphics: light",
 "Jalan / pandu":"Walk / drive","Pandang":"Look around","Tetikus":"Mouse","Lari":"Run","Lompat / drift":"Jump / drift","Naik / turun kenderaan":"Get in / out of a vehicle","Tolak orang":"Shove someone","Hon":"Horn","Tukar radio":"Change radio","Peta dan jeda":"Map and pause","M atau Esc":"M or Esc","Batal misi":"Cancel mission",
 "Tiang cahaya merah jambu ialah misi cerita. Tiang kuning ialah kerja hantar barang. Tiang biru ialah bengkel: baiki kereta, naik taraf, dan hilangkan polis. Tiang ungu ialah rumah dan garaj. Di peta, H ialah helikopter dan B ialah bot. Di telefon, guna kayu bedik di kiri dan butang di kanan.":"Pink light beams are story missions. Yellow beams are delivery jobs. Blue beams are workshops: repair your car, upgrade and lose the police. The purple beam is your house and garage. On the map, H is a helicopter and B is a boat. On a phone, use the joystick on the left and the buttons on the right.",
-"Suara English: model Piper dilatih dengan LibriTTS-R (CC BY #).":"English voices: Piper model trained on LibriTTS-R (CC BY #).","Faham":"Got it","Bengkel Abang Din":"Abang Din's workshop","Keluar":"Leave","Belanja teh tarik":"Buy us a teh tarik","Kembali":"Back","Donate sekarang":"Donate now","Kod QR untuk donate":"QR code for donations",
+"Suara English: model Piper dilatih dengan LibriTTS-R (CC BY #). Suara Melayu: eSpeak NG.":"English voices: Piper model trained on LibriTTS-R (CC BY #). Malay voices: eSpeak NG.","Faham":"Got it","Bengkel Abang Din":"Abang Din's workshop","Keluar":"Leave","Belanja teh tarik":"Buy us a teh tarik","Kembali":"Back","Donate sekarang":"Donate now","Kod QR untuk donate":"QR code for donations",
 "Kota Kilat percuma untuk semua, tiada iklan dan tiada bahagian berkunci. Kalau kau seronok main, sumbangan ikhlas membantu kami tambah misi dan kenderaan baru.":"Kota Kilat is free for everyone, with no ads and nothing locked. If you enjoy it, a donation helps us add new missions and vehicles.",
 "Donate akan dibuka tidak lama lagi. Terima kasih sebab sudi!":"Donations open soon. Thank you for the thought!",
 "Gas":"Gas","Brek":"Brake","Lompat":"Jump","Naik":"Get in","Turun":"Get out","Drift":"Drift","Tolak":"Shove","Radio":"Radio","E: naik":"E: get in",
@@ -1041,6 +1041,6 @@ document.querySelector('#load i').style.width='100%';setTimeout(()=>{$('load').h
 bahasa();window.claude?.hot?.snapshot?.(()=>{save();return{}});setInterval(()=>{if(mode=='play')save()},15000);requestAnimationFrame(frame);
 }
 </script>
-<script>if(!window.KK){const b=document.getElementById('play');b.textContent='Tak dapat dimuat';document.getElementById('intro').textContent='Game ini perlukan WebGL dan sambungan internet. Cuba muat semula, atau guna Chrome, Edge atau Safari yang terkini.'}</script>
+<script>if(!window.KK){document.querySelectorAll('[data-don]').forEach(b=>b.hidden=true);const b=document.getElementById('play');b.textContent='Tak dapat dimuat';document.getElementById('intro').textContent='Game ini perlukan WebGL dan sambungan internet. Cuba muat semula, atau guna Chrome, Edge atau Safari yang terkini.'}</script>
 </body>
 </html>
