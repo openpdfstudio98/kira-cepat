@@ -746,6 +746,7 @@ roadM.onBeforeCompile=o=>{Object.assign(o.uniforms,wetU);o.vertexShader='uniform
   vec2 rp=(vec2(nn(vW.xz*4.+tm*3.),nn(vW.xz*4.-tm*3.))-.5)*(.006+.014*rn+.012*(1.-pd));vec3 rc=sk*(.55+.5*gr);if(useR>.5){vec2 uv=vR.xy/vR.w+rp;rc=vec3(0.);float st=mix(.017,.004,pd);for(int i=-3;i<4;i++)rc+=min(texture2D(tR,uv+vec2(0.,float(i)*st)).rgb,vec3(5.));rc/=7.;}
   outgoingLight=mix(outgoingLight*(1.-.42*wm),rc,kk);}
  #include <opaque_fragment>`)};
+{/* jalan ke timur: bandar -> Jalan Pantai Timur -> Jambatan Kedua */road.flat(452,470,872,482,.04,0x3f4348);for(const z of[470.4,481.6])road.flat(452,z-.12,872,z+.12,.06,0xf4f0e0);for(let x=456;x<868;x+=8)road.flat(x,475.88,x+4,476.12,.06,0xf2c230)}
 const roadMesh=meshOf(road,roadM,false),NM=new T3.MeshBasicMaterial({vertexColors:true}),neon=meshOf(NE,NM,false,false);scene.add(neon,roadMesh,meshOf(G,VM),meshOf(SG,SM,false),meshOf(BBG,BBM,false));F.forEach((f,i)=>scene.add(meshOf(f,FM[i])));
 const sea=new T3.Mesh(new T3.PlaneGeometry(1800,900,60,30).rotateX(-PI/2),new T3.MeshPhongMaterial({color:0x1fa3ad,shininess:90,specular:0x88aaaa,flatShading:true}));sea.position.set(W/2,-.35,W+48+450);scene.add(sea);const seaY=sea.geometry.attributes.position;
 /* ---------- peta baru: Pulau Kilat + tanah besar (ilham Pulau Pinang & Selangor) ---------- */
@@ -789,8 +790,10 @@ NW=(()=>{const X0=-3428,Z0=-3236,CS=32,NX=225,NZ=238,X1=X0+CS*NX,Z1=Z0+CS*NZ;
   {n:'Jalan Bukit Timur',w:8,p:zig([890,-200],[P.timur.x,P.timur.z],6,110)},
   {n:'Jalan Rentas Pulau',w:8,p:zig([P.udarap.x,P.udarap.z-200],[P.pantai.x,P.pantai.z+180],13,190)},
   {n:'Jalan Lapangan Terbang',w:10,p:line([-440,300],[-1300,280],[P.udarap.x+200,P.udarap.z])},
-  {n:'Jambatan Kilat',w:12,br:1,p:line([-1420,380],[-1420,1620])},
-  {n:'Jambatan Kedua',w:12,br:1,p:line([840,470],[860,1010],[1130,1560])},
+  {n:'Jambatan Kilat',w:12,br:1,p:line([-1300,280],[-1352,326],[-1404,404],[-1420,500],[-1420,1620])},
+  {n:'Jalan Pantai Timur',w:10,p:line([890,-200],[902,0],[910,250],[915,470])},
+  {n:'Jalan Selat',w:12,h0:.05,p:line([862,476],[915,471])},
+  {n:'Jambatan Kedua',w:12,br:1,p:line([915,470],[925,560],[985,1040],[1130,1560])},
   {n:'Lebuh Raya Pantai',w:12,p:line([-1420,1620],[-900,1700],[-200,1640],[P.port.x,P.port.z],[1130,1560],[2000,1600],[P.sentral.x,P.sentral.z],[3250,1100],[3600,200])},
   {n:'Lebuh Raya Sentral',w:12,p:line([1130,1560],[1300,2050],[P.baru.x,P.baru.z],[2300,2100],[P.sentral.x,P.sentral.z])},
   {n:'Jalan Tanah Tinggi',w:8,p:zig([P.baru.x+380,P.baru.z+260],[P.tinggi.x,P.tinggi.z],15,200)},
@@ -803,7 +806,7 @@ NW=(()=>{const X0=-3428,Z0=-3236,CS=32,NX=225,NZ=238,X1=X0+CS*NX,Z1=Z0+CS*NZ;
  for(const r of ROADS){const p=r.p,n=p.length;let H=p.map(q=>r.br?0:max(.6,T(q[0],q[1])));
   if(r.br){const L=n-1;H=p.map((q,i)=>{const t=i/L;return lerp(max(1.2,T(p[0][0],p[0][1])),max(1.2,T(p[L][0],p[L][1])),t)+sin(t*PI)*14})}
   else for(let pass=0;pass<3;pass++){const o=H.slice(),W2=12;for(let i=0;i<n;i++){let s=0,c=0;for(let k=-W2;k<=W2;k++){const q=o[clamp(i+k,0,n-1)];s+=q;c++}H[i]=max(.6,s/c)}}
-  r.H=H;const hw=r.w/2;
+  if(r.h0!=null)H=H.map((v,i)=>lerp(r.h0,H[n-1],i/(n-1)));r.H=H;const hw=r.w/2;
   for(let i=0;i<n;i++){const a=p[i],b=p[min(n-1,i+1)],c0=p[max(0,i-1)],dx=b[0]-c0[0],dz=b[1]-c0[1],l=hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
    for(let o=-hw-2;o<=hw+2;o+=2){const x=a[0]+nx*o,z=a[1]+nz*o;if(inOld(x,z))continue;const k=key(x,z);if(!RG.has(k)||r.br)RG.set(k,H[i]);if(r.br)BR.add(k)}
    if(!r.br)bump.push([a[0],a[1],H[i],hw])}}
