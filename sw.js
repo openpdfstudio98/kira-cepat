@@ -1,5 +1,5 @@
 // Kota Kilat: simpan fail supaya cepat dibuka dan boleh main tanpa internet
-const V='kk-v29',AWAL=['/','/suara.js?v=7','/icon-192.png?v=3','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'];
+const V='kk-v30',AWAL=['/','/suara.js?v=7','/icon-192.png?v=3','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.allSettled(AWAL.map(u=>c.add(u)))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;
