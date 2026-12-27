@@ -81,5 +81,11 @@
       const control=label.nextElementSibling;
       if(control && (control.matches('input,select')) && control.id)label.htmlFor=control.id;
     });
+    // Two panes let desktop screens show the inputs beside the result.
+    const form=document.createElement('div');form.className='kc-form';
+    const output=document.createElement('div');output.className='kc-output';
+    form.append(...[...card.childNodes].filter(node=>node!==result&&node!==actions));
+    output.append(result,actions);
+    card.append(form,output);
   });
 })();
