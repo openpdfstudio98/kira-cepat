@@ -98,3 +98,13 @@ h1 span{background:none;-webkit-text-fill-color:var(--kc-accent);color:var(--kc-
  .kc-form,.kc-output{display:contents}
  .kc-form .calc~.v2-note{order:1}
 }
+/* Soft paper tones instead of pure white, to cut glare while keeping strong contrast. */
+:root{--kc-bg:#efebe1;--kc-surface:#e7e2d5;--kc-line:#cbc4b3;--kc-muted:#454c58}
+body{background:var(--kc-bg)}
+.topbar,.card,.seo-article,.seo-directory{background:#f8f5ed}
+.language-switch,.seo-grid a,.seo-related a,.saved-entry pre,.v31-actions .v2-copy,.v31-share,.secondary-button,.v31-actions .save-calculation{background:#fbf9f3}
+.language-switch button[aria-pressed="true"],.seo-grid a[aria-current="page"]{background:var(--kc-accent)}
+.card input,.card select{background:#fdfcf8}
+.result{background:#e3eaf3;border-color:#9fb4d3}
+.card .v2-note,.seo-disclaimer{background:#f5e9c8}
+.v2-copy:hover,.v31-share:hover,.secondary-button:hover,.seo-grid a:not([aria-current]):hover,.seo-related a:hover{background:#e3eaf3}
