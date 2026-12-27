@@ -66,6 +66,15 @@
       card.addEventListener(event,()=>{status.textContent='';});
     }
     actions.appendChild(share);actions.appendChild(status);
+    // Offer the optional tip only once a valid result is showing.
+    const tip=document.createElement('a');
+    tip.className='kc-tip';tip.textContent='Beri tip kepada pembangun';
+    tip.href='https://buy.stripe.com/3cIeVf5IA2yd00b9yx1sQ0a?client_reference_id=kira-cepat';
+    tip.target='_blank';tip.rel='noopener';
+    const showTip=()=>{tip.hidden=result.dataset.resultReady!=='true';};
+    showTip();
+    new MutationObserver(showTip).observe(result,{attributes:true,attributeFilter:['data-result-ready']});
+    actions.appendChild(tip);
     result.insertAdjacentElement('afterend',actions);
     // Attach labels to older calculator inputs without altering their IDs or formulas.
     card.querySelectorAll('label:not([for])').forEach(label=>{

@@ -82,3 +82,6 @@ html[lang="en"] .result::before{content:"CALCULATION RESULT"}
 .site-footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--kc-muted);text-decoration:none}
 .site-footer a:hover{color:#c8b6ff;text-decoration:underline;text-underline-offset:4px}
 .site-footer .sf-bottom{margin-top:28px;padding-top:16px;border-top:1px solid var(--kc-line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:12px}
+.kc-tip{flex:1 1 100%;display:flex;align-items:center;justify-content:center;min-height:44px;color:#c8b6ff;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.kc-tip[hidden]{display:none}
+.site-footer .sf-bottom .kc-tip-link{min-height:0;color:#c8b6ff;text-decoration:underline;text-underline-offset:4px}
