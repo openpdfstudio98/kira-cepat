@@ -51,6 +51,7 @@
   "Gunakan jadual dan kalkulator caruman rasmi PERKESO dengan butiran pekerja yang betul.": "Use PERKESO’s official contribution tables and calculator with the correct employee details.",
   "Gunakan kalkulator ini untuk membuat simulasi bayaran kerja lebih masa mengikut asas gaji, bilangan hari kerja dan jam bekerja sehari. Pilih pengganda 1.5×, 2× atau 3×.": "Estimate overtime pay using basic salary, workdays and working hours per day. Choose a 1.5×, 2× or 3× multiplier.",
   "Hasil lebih jelas.": "Clearer results.",
+  "Dibuat di Malaysia": "Made in Malaysia",
   "Hubungi Kira Cepat": "Contact Kira Cepat",
   "Input dan keputusan kalkulator": "Calculator inputs and results",
   "Input seperti gaji, jumlah pinjaman dan keputusan diproses dalam pelayar anda. Aplikasi tidak menghantar nilai tersebut ke pelayan. Jika anda memilih untuk menyalin atau berkongsi keputusan, kandungannya akan dimasukkan ke papan klip atau dihantar melalui aplikasi yang anda pilih.": "Your browser processes inputs such as salary and loan amounts, as well as the results. The app does not send these values to a server. If you copy or share a result, it goes to your clipboard or the app you select.",
