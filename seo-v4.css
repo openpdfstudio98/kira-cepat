@@ -108,3 +108,4 @@ body{background:var(--kc-bg)}
 .result{background:#e3eaf3;border-color:#9fb4d3}
 .card .v2-note,.seo-disclaimer{background:#f5e9c8}
 .v2-copy:hover,.v31-share:hover,.secondary-button:hover,.seo-grid a:not([aria-current]):hover,.seo-related a:hover{background:#e3eaf3}
+.seo-article p{break-inside:avoid}
